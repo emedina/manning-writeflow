@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TemporalWorkflowConfiguration.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">WriteFlow - Workflow Input Adapter</a> &gt; <a href="index.source.html" class="el_package">com.manning.writeflow.workflow</a> &gt; <span class="el_source">TemporalWorkflowConfiguration.java</span></div><h1>TemporalWorkflowConfiguration.java</h1><pre class="source lang-java linenums">package com.manning.writeflow.workflow;
+
+import java.time.Duration;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.context.annotation.Bean;
+
+import io.temporal.activity.ActivityOptions;
+import io.temporal.common.RetryOptions;
+import io.temporal.spring.boot.WorkflowImplementationOptionsCustomizer;
+import io.temporal.worker.WorkerFactory;
+import io.temporal.worker.WorkflowImplementationOptions;
+
+/**
+ * Configures Temporal activity deadlines and retry behavior.
+ *
+ * @author Enrique Medina Montenegro (emedina)
+ */
+@AutoConfiguration
+<span class="fc" id="L22">public final class TemporalWorkflowConfiguration {</span>
+
+<span class="fc" id="L24">    private static final Duration ACTIVITY_START_TO_CLOSE_TIMEOUT = Duration.ofMinutes(1);</span>
+<span class="fc" id="L25">    private static final Duration RETRY_INITIAL_INTERVAL = Duration.ofSeconds(1);</span>
+
+    @Bean
+    WorkflowImplementationOptionsCustomizer publicationActivityOptionsCustomizer(
+        @Value(&quot;${writeflow.publication.distribution-schedule-to-close:PT24H}&quot;) final Duration distributionDeadline) {
+<span class="fc" id="L30">        final ActivityOptions distributionOptions = ActivityOptions.newBuilder()</span>
+<span class="fc" id="L31">            .setStartToCloseTimeout(ACTIVITY_START_TO_CLOSE_TIMEOUT)</span>
+<span class="fc" id="L32">            .setScheduleToCloseTimeout(distributionDeadline)</span>
+<span class="fc" id="L33">            .setRetryOptions(this.retryOptions())</span>
+<span class="fc" id="L34">            .build();</span>
+<span class="fc" id="L35">        final ActivityOptions attemptOptions = ActivityOptions.newBuilder()</span>
+<span class="fc" id="L36">            .setStartToCloseTimeout(ACTIVITY_START_TO_CLOSE_TIMEOUT)</span>
+<span class="fc" id="L37">            .setRetryOptions(this.retryOptions())</span>
+<span class="fc" id="L38">            .build();</span>
+
+<span class="fc" id="L40">        return (final WorkflowImplementationOptions.Builder options, final io.temporal.worker.Worker worker,</span>
+            final Class&lt;?&gt; workflowImplementationClass,
+            final io.temporal.common.metadata.POJOWorkflowMethodMetadata workflowMethodMetadata) -&gt; {
+<span class="fc bfc" id="L43" title="All 2 branches covered.">                if (workflowImplementationClass == PublicationWorkflowImpl.class) {</span>
+<span class="fc" id="L44">                    return options.setActivityOptions(Map.of(</span>
+                        &quot;DistributeArticle&quot;, distributionOptions,
+                        &quot;ConfirmPublication&quot;, attemptOptions,
+                        &quot;RevertPublication&quot;, attemptOptions,
+                        &quot;WithdrawArticle&quot;, attemptOptions));
+                }
+<span class="fc" id="L50">                return options;</span>
+            };
+    }
+
+    private RetryOptions retryOptions() {
+<span class="fc" id="L55">        return RetryOptions.newBuilder()</span>
+<span class="fc" id="L56">            .setInitialInterval(RETRY_INITIAL_INTERVAL)</span>
+<span class="fc" id="L57">            .setBackoffCoefficient(2.0)</span>
+<span class="fc" id="L58">            .setMaximumAttempts(0)</span>
+<span class="fc" id="L59">            .build();</span>
+    }
+
+    @Bean
+    TemporalWorkerStartup temporalWorkerStartup(final WorkerFactory workerFactory) {
+<span class="fc" id="L64">        return new TemporalWorkerStartup(workerFactory);</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

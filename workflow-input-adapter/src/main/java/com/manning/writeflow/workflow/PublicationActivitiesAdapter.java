@@ -1,7 +1,5 @@
 package com.manning.writeflow.workflow;
 
-import java.time.Instant;
-
 import com.emedina.sharedkernel.application.annotation.Adapter;
 import com.emedina.sharedkernel.command.Command;
 import com.emedina.sharedkernel.command.core.CommandBus;
@@ -14,6 +12,8 @@ import io.temporal.failure.ApplicationFailure;
 import io.temporal.spring.boot.ActivityImpl;
 import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
+
+import java.time.Instant;
 
 /**
  * Dispatches Publication activities through the command bus.
@@ -61,9 +61,24 @@ final class PublicationActivitiesAdapter implements PublicationActivities {
 
     private RuntimeException toApplicationFailure(final Error error) {
         return switch (error) {
-            case Error.ValidationErrors _, Error.MultipleErrors _, Error.BusinessError _ ->
+            case Error.ValidationErrors _, Error.BusinessError _ ->
                 ApplicationFailure.newNonRetryableFailure(error.toString(), ERROR_TYPE);
             case Error.TechnicalError _ -> ApplicationFailure.newFailure(error.toString(), ERROR_TYPE);
+            case Error.MultipleErrors multiple -> {
+                final boolean retryable = !multiple.errors().isEmpty()
+                    && multiple.errors().stream().allMatch(this::isRetryable);
+                yield retryable
+                    ? ApplicationFailure.newFailure(error.toString(), ERROR_TYPE)
+                    : ApplicationFailure.newNonRetryableFailure(error.toString(), ERROR_TYPE);
+            }
+        };
+    }
+
+    private boolean isRetryable(final Error error) {
+        return switch (error) {
+            case Error.TechnicalError _ -> true;
+            case Error.MultipleErrors multiple -> multiple.errors().stream().allMatch(this::isRetryable);
+            case Error.ValidationErrors _, Error.BusinessError _ -> false;
         };
     }
 

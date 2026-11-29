@@ -23,7 +23,7 @@ public final class PublicationWorkflowImpl implements PublicationWorkflow {
 
     @Override
     public void publish(final String articleId) {
-        final Saga saga = new Saga(new Saga.Options.Builder().setContinueWithError(true).build());
+        final Saga saga = new Saga(new Saga.Options.Builder().setContinueWithError(false).build());
         saga.addCompensation(this.activities::revertPublication, articleId);
         saga.addCompensation(this.activities::withdrawArticle, articleId);
 

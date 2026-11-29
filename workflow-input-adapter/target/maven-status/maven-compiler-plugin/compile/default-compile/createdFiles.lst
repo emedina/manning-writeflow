@@ -1,0 +1,7 @@
+com/manning/writeflow/workflow/PublicationActivitiesAdapter.class
+com/manning/writeflow/workflow/PublicationWorkflowImpl.class
+com/manning/writeflow/workflow/PublicationActivities.class
+com/manning/writeflow/workflow/PublicationWorkflow.class
+com/manning/writeflow/workflow/TemporalWorkerStartup.class
+com/manning/writeflow/workflow/TemporalWorkerStartup$RetrySleeper.class
+com/manning/writeflow/workflow/TemporalWorkflowConfiguration.class

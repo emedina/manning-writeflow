@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TemporalWorkerStartup.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">WriteFlow - Workflow Input Adapter</a> &gt; <a href="index.source.html" class="el_package">com.manning.writeflow.workflow</a> &gt; <span class="el_source">TemporalWorkerStartup.java</span></div><h1>TemporalWorkerStartup.java</h1><pre class="source lang-java linenums">package com.manning.writeflow.workflow;
+
+import java.time.Duration;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.SmartLifecycle;
+
+import io.temporal.worker.WorkerFactory;
+
+/**
+ * Starts Temporal workers without making application startup depend on the Temporal service.
+ *
+ * @author Enrique Medina Montenegro (emedina)
+ */
+final class TemporalWorkerStartup implements SmartLifecycle {
+
+<span class="fc" id="L18">    private static final Logger LOGGER = LoggerFactory.getLogger(TemporalWorkerStartup.class);</span>
+<span class="fc" id="L19">    private static final Duration INITIAL_RETRY_DELAY = Duration.ofSeconds(1);</span>
+<span class="fc" id="L20">    private static final Duration MAXIMUM_RETRY_DELAY = Duration.ofSeconds(30);</span>
+
+    private final WorkerFactory workerFactory;
+    private final RetrySleeper retrySleeper;
+    private volatile boolean running;
+    private volatile Thread startupThread;
+
+    TemporalWorkerStartup(final WorkerFactory workerFactory) {
+<span class="fc" id="L28">        this(workerFactory, Thread::sleep);</span>
+<span class="fc" id="L29">    }</span>
+
+<span class="fc" id="L31">    TemporalWorkerStartup(final WorkerFactory workerFactory, final RetrySleeper retrySleeper) {</span>
+<span class="fc" id="L32">        this.workerFactory = workerFactory;</span>
+<span class="fc" id="L33">        this.retrySleeper = retrySleeper;</span>
+<span class="fc" id="L34">    }</span>
+
+    @Override
+    public void start() {
+<span class="fc" id="L38">        this.running = true;</span>
+<span class="fc" id="L39">        this.startupThread = Thread.ofVirtual()</span>
+<span class="fc" id="L40">            .name(&quot;temporal-worker-startup&quot;)</span>
+<span class="fc" id="L41">            .start(this::startWorkersWhenAvailable);</span>
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public void stop() {
+<span class="fc" id="L46">        this.running = false;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (this.startupThread != null) {</span>
+<span class="fc" id="L48">            this.startupThread.interrupt();</span>
+        }
+<span class="fc" id="L50">    }</span>
+
+    @Override
+    public void stop(final Runnable callback) {
+<span class="fc" id="L54">        this.stop();</span>
+<span class="fc" id="L55">        callback.run();</span>
+<span class="fc" id="L56">    }</span>
+
+    @Override
+    public boolean isRunning() {
+<span class="fc" id="L60">        return this.running;</span>
+    }
+
+    @Override
+    public boolean isAutoStartup() {
+<span class="fc" id="L65">        return true;</span>
+    }
+
+    private void startWorkersWhenAvailable() {
+<span class="fc" id="L69">        Duration retryDelay = INITIAL_RETRY_DELAY;</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        while (this.running) {</span>
+            try {
+<span class="fc" id="L72">                this.workerFactory.start();</span>
+<span class="fc" id="L73">                LOGGER.info(&quot;Temporal workers started&quot;);</span>
+<span class="fc" id="L74">                return;</span>
+<span class="fc" id="L75">            } catch (final RuntimeException exception) {</span>
+<span class="fc" id="L76">                LOGGER.warn(&quot;Temporal worker startup failed; retrying after {}&quot;, retryDelay, exception);</span>
+                try {
+<span class="fc" id="L78">                    this.retrySleeper.sleep(retryDelay);</span>
+<span class="fc" id="L79">                } catch (final InterruptedException interruptedException) {</span>
+<span class="fc" id="L80">                    Thread.currentThread().interrupt();</span>
+<span class="fc" id="L81">                    return;</span>
+<span class="fc" id="L82">                }</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">                retryDelay = retryDelay.multipliedBy(2).compareTo(MAXIMUM_RETRY_DELAY) &gt; 0</span>
+<span class="nc" id="L84">                    ? MAXIMUM_RETRY_DELAY</span>
+<span class="fc" id="L85">                    : retryDelay.multipliedBy(2);</span>
+<span class="fc" id="L86">            }</span>
+        }
+<span class="nc" id="L88">    }</span>
+
+    @FunctionalInterface
+    interface RetrySleeper {
+
+        void sleep(final Duration delay) throws InterruptedException;
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

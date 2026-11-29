@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+WriteFlow - Workflow Input Adapter,com.manning.writeflow.workflow,PublicationActivitiesAdapter,17,134,4,16,1,26,4,16,0,9
+WriteFlow - Workflow Input Adapter,com.manning.writeflow.workflow,PublicationWorkflowImpl,0,51,0,0,0,13,0,2,0,2
+WriteFlow - Workflow Input Adapter,com.manning.writeflow.workflow,TemporalWorkerStartup,3,94,2,4,2,38,2,10,0,9
+WriteFlow - Workflow Input Adapter,com.manning.writeflow.workflow,TemporalWorkflowConfiguration,0,63,0,2,0,22,0,7,0,6

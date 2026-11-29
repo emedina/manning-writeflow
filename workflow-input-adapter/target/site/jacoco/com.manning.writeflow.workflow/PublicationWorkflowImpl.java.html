@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PublicationWorkflowImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">WriteFlow - Workflow Input Adapter</a> &gt; <a href="index.source.html" class="el_package">com.manning.writeflow.workflow</a> &gt; <span class="el_source">PublicationWorkflowImpl.java</span></div><h1>PublicationWorkflowImpl.java</h1><pre class="source lang-java linenums">package com.manning.writeflow.workflow;
+
+import io.temporal.failure.ActivityFailure;
+import io.temporal.spring.boot.WorkflowImpl;
+import io.temporal.workflow.Saga;
+import io.temporal.workflow.Workflow;
+
+/**
+ * Runs and compensates the steps of a Publication.
+ *
+ * @author Enrique Medina Montenegro (emedina)
+ */
+@WorkflowImpl(workers = &quot;publication&quot;)
+public final class PublicationWorkflowImpl implements PublicationWorkflow {
+
+<span class="fc" id="L16">    private final PublicationActivities activities = Workflow.newActivityStub(PublicationActivities.class);</span>
+
+    /**
+     * Creates a workflow implementation for Temporal's worker discovery.
+     */
+<span class="fc" id="L21">    public PublicationWorkflowImpl() {</span>
+<span class="fc" id="L22">    }</span>
+
+    @Override
+    public void publish(final String articleId) {
+<span class="fc" id="L26">        final Saga saga = new Saga(new Saga.Options.Builder().setContinueWithError(false).build());</span>
+<span class="fc" id="L27">        saga.addCompensation(this.activities::revertPublication, articleId);</span>
+<span class="fc" id="L28">        saga.addCompensation(this.activities::withdrawArticle, articleId);</span>
+
+        try {
+<span class="fc" id="L31">            this.activities.distributeArticle(articleId);</span>
+<span class="fc" id="L32">            this.activities.confirmPublication(articleId);</span>
+<span class="fc" id="L33">        } catch (final ActivityFailure activityFailure) {</span>
+<span class="fc" id="L34">            saga.compensate();</span>
+<span class="fc" id="L35">            throw activityFailure;</span>
+<span class="fc" id="L36">        }</span>
+<span class="fc" id="L37">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

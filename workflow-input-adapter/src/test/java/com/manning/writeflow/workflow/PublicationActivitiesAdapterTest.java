@@ -1,30 +1,26 @@
 package com.manning.writeflow.workflow;
 
-import java.time.Instant;
-import java.util.List;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-
 import com.emedina.sharedkernel.command.core.CommandBus;
 import com.manning.writeflow.application.command.ConfirmPublicationCommand;
 import com.manning.writeflow.application.command.DistributeArticleCommand;
 import com.manning.writeflow.application.command.RevertPublicationCommand;
 import com.manning.writeflow.application.command.WithdrawArticleCommand;
 import com.manning.writeflow.shared.error.Error;
-
 import io.temporal.failure.ApplicationFailure;
 import io.vavr.control.Either;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+
+import java.time.Instant;
+import java.util.List;
 
 import static org.assertj.core.api.BDDAssertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.*;
 
 /**
  * Tests command dispatch and failure classification at the Temporal boundary.
@@ -55,7 +51,8 @@ class PublicationActivitiesAdapterTest {
         //when
         final ApplicationFailure result = catchThrowableOfType(
             () -> this.subject.distributeArticle(ARTICLE_ID),
-            ApplicationFailure.class);
+            ApplicationFailure.class
+        );
 
         //then
         then(result.isNonRetryable()).isTrue();
@@ -69,11 +66,26 @@ class PublicationActivitiesAdapterTest {
         //when
         final ApplicationFailure result = catchThrowableOfType(
             () -> this.subject.distributeArticle("invalid"),
-            ApplicationFailure.class);
+            ApplicationFailure.class
+        );
 
         //then
         then(result.isNonRetryable()).isTrue();
         verifyNoInteractions(this.commandBus);
+    }
+
+    @Test
+    @DisplayName("distributeArticle should dispatch a validated command")
+    void distributeArticleShouldDispatchAValidatedCommand() {
+        //given
+        given(this.commandBus.<Error, DistributeArticleCommand>execute(any(DistributeArticleCommand.class)))
+            .willReturn(Either.right(null));
+
+        //when
+        this.subject.distributeArticle(ARTICLE_ID);
+
+        //then
+        verify(this.commandBus).execute(any(DistributeArticleCommand.class));
     }
 
     @Test
@@ -88,13 +100,29 @@ class PublicationActivitiesAdapterTest {
         //when
         final ApplicationFailure result = catchThrowableOfType(
             () -> this.subject.confirmPublication(ARTICLE_ID),
-            ApplicationFailure.class);
+            ApplicationFailure.class
+        );
 
         //then
         then(result.isNonRetryable()).isTrue();
-        final ArgumentCaptor<ConfirmPublicationCommand> command = ArgumentCaptor.forClass(ConfirmPublicationCommand.class);
+        final ArgumentCaptor<ConfirmPublicationCommand> command = ArgumentCaptor.forClass(
+            ConfirmPublicationCommand.class);
         verify(this.commandBus).execute(command.capture());
         then(command.getValue().publishedAt()).isBeforeOrEqualTo(Instant.now());
+    }
+
+    @Test
+    @DisplayName("confirmPublication should dispatch a validated command")
+    void confirmPublicationShouldDispatchAValidatedCommand() {
+        //given
+        given(this.commandBus.<Error, ConfirmPublicationCommand>execute(any(ConfirmPublicationCommand.class)))
+            .willReturn(Either.right(null));
+
+        //when
+        this.subject.confirmPublication(ARTICLE_ID);
+
+        //then
+        verify(this.commandBus).execute(any(ConfirmPublicationCommand.class));
     }
 
     @Test
@@ -108,10 +136,63 @@ class PublicationActivitiesAdapterTest {
         //when
         final ApplicationFailure result = catchThrowableOfType(
             () -> this.subject.revertPublication(ARTICLE_ID),
-            ApplicationFailure.class);
+            ApplicationFailure.class
+        );
 
         //then
         then(result.isNonRetryable()).isFalse();
+    }
+
+    @Test
+    @DisplayName("revertPublication should dispatch a validated command")
+    void revertPublicationShouldDispatchAValidatedCommand() {
+        //given
+        given(this.commandBus.<Error, RevertPublicationCommand>execute(any(RevertPublicationCommand.class)))
+            .willReturn(Either.right(null));
+
+        //when
+        this.subject.revertPublication(ARTICLE_ID);
+
+        //then
+        verify(this.commandBus).execute(any(RevertPublicationCommand.class));
+    }
+
+    @Test
+    @DisplayName("multiple technical errors should remain retryable")
+    void multipleTechnicalErrorsShouldRemainRetryable() {
+        //given
+        final Error error = new Error.MultipleErrors(List.of(
+            new Error.TechnicalError.SomethingWentWrong("adapter", "temporary"),
+            new Error.TechnicalError.SomethingWentWrong("database", "temporary")
+        ));
+        given(this.commandBus.<Error, RevertPublicationCommand>execute(any(RevertPublicationCommand.class)))
+            .willReturn(Either.left(error));
+
+        //when
+        final ApplicationFailure result = catchThrowableOfType(
+            () -> this.subject.revertPublication(ARTICLE_ID),
+            ApplicationFailure.class
+        );
+
+        //then
+        then(result.isNonRetryable()).isFalse();
+    }
+
+    @Test
+    @DisplayName("empty multiple errors should be non-retryable")
+    void emptyMultipleErrorsShouldBeNonRetryable() {
+        //given
+        given(this.commandBus.<Error, RevertPublicationCommand>execute(any(RevertPublicationCommand.class)))
+            .willReturn(Either.left(new Error.MultipleErrors(List.of())));
+
+        //when
+        final ApplicationFailure result = catchThrowableOfType(
+            () -> this.subject.revertPublication(ARTICLE_ID),
+            ApplicationFailure.class
+        );
+
+        //then
+        then(result.isNonRetryable()).isTrue();
     }
 
     @Test
@@ -126,5 +207,26 @@ class PublicationActivitiesAdapterTest {
 
         //then
         verify(this.commandBus).execute(any(WithdrawArticleCommand.class));
+    }
+
+    @Test
+    @DisplayName("mixed multiple errors should be non-retryable")
+    void mixedMultipleErrorsShouldBeNonRetryable() {
+        //given
+        final Error error = new Error.MultipleErrors(List.of(
+            new Error.TechnicalError.SomethingWentWrong("adapter", "temporary"),
+            new Error.BusinessError.PublicationInProgress(ARTICLE_ID)
+        ));
+        given(this.commandBus.<Error, WithdrawArticleCommand>execute(any(WithdrawArticleCommand.class)))
+            .willReturn(Either.left(error));
+
+        //when
+        final ApplicationFailure result = catchThrowableOfType(
+            () -> this.subject.withdrawArticle(ARTICLE_ID),
+            ApplicationFailure.class
+        );
+
+        //then
+        then(result.isNonRetryable()).isTrue();
     }
 }

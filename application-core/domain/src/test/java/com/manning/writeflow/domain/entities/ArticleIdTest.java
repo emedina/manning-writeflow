@@ -1,18 +1,17 @@
 package com.manning.writeflow.domain.entities;
 
-import static org.assertj.core.api.BDDAssertions.then;
-
-import java.util.UUID;
-
+import com.manning.writeflow.shared.error.Error;
+import com.manning.writeflow.shared.validation.ValidationError;
+import io.vavr.control.Either;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import com.manning.writeflow.shared.error.Error;
-import com.manning.writeflow.shared.validation.ValidationError;
+import java.util.UUID;
 
-import io.vavr.control.Either;
+import static org.assertj.core.api.BDDAssertions.then;
 
 /**
  * Unit tests for {@link ArticleId}.
@@ -22,6 +21,7 @@ import io.vavr.control.Either;
 class ArticleIdTest {
 
     @Test
+    @DisplayName("should create ArticleId when a valid UUID is provided")
     void shouldCreateArticleId_whenValidUuidProvided() {
         // given
         final String validId = UUID.randomUUID().toString();
@@ -36,7 +36,7 @@ class ArticleIdTest {
 
     @ParameterizedTest
     @NullSource
-    @ValueSource(strings = {"", "   ", "not-a-uuid", "12345"})
+    @ValueSource(strings = { "", "   ", "not-a-uuid", "12345" })
     void shouldReturnValidationErrors_whenInvalidUuidProvided(final String invalidId) {
         // when
         final Either<Error, ArticleId> result = ArticleId.validateThenCreate(invalidId);

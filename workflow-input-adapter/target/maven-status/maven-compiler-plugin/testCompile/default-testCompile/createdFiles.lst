@@ -1,0 +1,5 @@
+com/manning/writeflow/workflow/TemporalWorkflowConfigurationTest.class
+com/manning/writeflow/workflow/TemporalWorkerStartupTest.class
+com/manning/writeflow/workflow/PublicationActivitiesTestDelegate.class
+com/manning/writeflow/workflow/PublicationActivitiesAdapterTest.class
+com/manning/writeflow/workflow/PublicationWorkflowTest.class

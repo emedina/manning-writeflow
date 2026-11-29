@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PublicationActivitiesAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">WriteFlow - Workflow Input Adapter</a> &gt; <a href="index.source.html" class="el_package">com.manning.writeflow.workflow</a> &gt; <span class="el_source">PublicationActivitiesAdapter.java</span></div><h1>PublicationActivitiesAdapter.java</h1><pre class="source lang-java linenums">package com.manning.writeflow.workflow;
+
+import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.sharedkernel.command.Command;
+import com.emedina.sharedkernel.command.core.CommandBus;
+import com.manning.writeflow.application.command.ConfirmPublicationCommand;
+import com.manning.writeflow.application.command.DistributeArticleCommand;
+import com.manning.writeflow.application.command.RevertPublicationCommand;
+import com.manning.writeflow.application.command.WithdrawArticleCommand;
+import com.manning.writeflow.shared.error.Error;
+import io.temporal.failure.ApplicationFailure;
+import io.temporal.spring.boot.ActivityImpl;
+import io.vavr.control.Either;
+import lombok.RequiredArgsConstructor;
+
+import java.time.Instant;
+
+/**
+ * Dispatches Publication activities through the command bus.
+ *
+ * @author Enrique Medina Montenegro (emedina)
+ */
+@Adapter
+@ActivityImpl(workers = &quot;publication&quot;)
+@RequiredArgsConstructor
+final class PublicationActivitiesAdapter implements PublicationActivities {
+
+    private static final String ERROR_TYPE = &quot;WriteFlowApplicationError&quot;;
+
+    private final CommandBus commandBus;
+
+    @Override
+    public void distributeArticle(final String articleId) {
+<span class="fc" id="L34">        this.dispatch(DistributeArticleCommand.validateThenCreate(articleId));</span>
+<span class="fc" id="L35">    }</span>
+
+    @Override
+    public void confirmPublication(final String articleId) {
+<span class="fc" id="L39">        this.dispatch(ConfirmPublicationCommand.validateThenCreate(articleId, Instant.now()));</span>
+<span class="fc" id="L40">    }</span>
+
+    @Override
+    public void revertPublication(final String articleId) {
+<span class="fc" id="L44">        this.dispatch(RevertPublicationCommand.validateThenCreate(articleId));</span>
+<span class="fc" id="L45">    }</span>
+
+    @Override
+    public void withdrawArticle(final String articleId) {
+<span class="fc" id="L49">        this.dispatch(WithdrawArticleCommand.validateThenCreate(articleId));</span>
+<span class="fc" id="L50">    }</span>
+
+    private &lt;C extends Command&gt; void dispatch(final Either&lt;Error, C&gt; command) {
+<span class="fc" id="L53">        final Either&lt;Error, Void&gt; result = command.flatMap(this.commandBus::execute);</span>
+<span class="fc" id="L54">        result.fold(</span>
+            error -&gt; {
+<span class="fc" id="L56">                throw this.toApplicationFailure(error);</span>
+            },
+<span class="fc" id="L58">            _ -&gt; null</span>
+        );
+<span class="fc" id="L60">    }</span>
+
+    private RuntimeException toApplicationFailure(final Error error) {
+<span class="fc bfc" id="L63" title="All 3 branches covered.">        return switch (error) {</span>
+<span class="pc bpc" id="L64" title="1 of 4 branches missed.">            case Error.ValidationErrors _, Error.BusinessError _ -&gt;</span>
+<span class="fc" id="L65">                ApplicationFailure.newNonRetryableFailure(error.toString(), ERROR_TYPE);</span>
+<span class="fc" id="L66">            case Error.TechnicalError _ -&gt; ApplicationFailure.newFailure(error.toString(), ERROR_TYPE);</span>
+<span class="fc" id="L67">            case Error.MultipleErrors multiple -&gt; {</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">                final boolean retryable = !multiple.errors().isEmpty()</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">                    &amp;&amp; multiple.errors().stream().allMatch(this::isRetryable);</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">                yield retryable</span>
+<span class="fc" id="L71">                    ? ApplicationFailure.newFailure(error.toString(), ERROR_TYPE)</span>
+<span class="fc" id="L72">                    : ApplicationFailure.newNonRetryableFailure(error.toString(), ERROR_TYPE);</span>
+            }
+        };
+    }
+
+    private boolean isRetryable(final Error error) {
+<span class="pc bpc" id="L78" title="1 of 3 branches missed.">        return switch (error) {</span>
+<span class="fc" id="L79">            case Error.TechnicalError _ -&gt; true;</span>
+<span class="nc" id="L80">            case Error.MultipleErrors multiple -&gt; multiple.errors().stream().allMatch(this::isRetryable);</span>
+<span class="pc bpc" id="L81" title="2 of 4 branches missed.">            case Error.ValidationErrors _, Error.BusinessError _ -&gt; false;</span>
+        };
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
