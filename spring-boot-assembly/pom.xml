@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -17,6 +18,7 @@
         <command-either-bus-spring-boot.version>1.0.0</command-either-bus-spring-boot.version>
         <transactional-either-spring-boot.version>1.0.0</transactional-either-spring-boot.version>
         <archunit-hexagonal.version>1.0.0</archunit-hexagonal.version>
+        <archunit.version>1.5.1</archunit.version>
 
         <!-- Skip JaCoCo coverage for this module (assembly module with architecture tests) -->
         <jacoco.skip>true</jacoco.skip>
@@ -145,11 +147,24 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <version>${spring-boot.version}</version>
             <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.skyscreamer</groupId>
+                    <artifactId>jsonassert</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>io.github.emedina</groupId>
             <artifactId>archunit-hexagonal</artifactId>
             <version>${archunit-hexagonal.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Override the hexagonal library's ArchUnit. -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>${archunit.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
