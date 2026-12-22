@@ -1,6 +1,6 @@
 package com.manning.writeflow.external.distribution;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.application.ports.out.DistributionPlatformOutputPort;
 import com.manning.writeflow.shared.dto.ArticleForDistributionDTO;
 import com.manning.writeflow.shared.error.Error;

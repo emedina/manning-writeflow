@@ -1,8 +1,8 @@
 package com.manning.writeflow.workflow;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
-import com.emedina.sharedkernel.command.Command;
-import com.emedina.sharedkernel.command.core.CommandBus;
+import com.emedina.architecturekernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.command.Command;
+import com.emedina.architecturekernel.command.core.CommandBus;
 import com.manning.writeflow.application.command.ConfirmPublicationCommand;
 import com.manning.writeflow.application.command.DistributeArticleCommand;
 import com.manning.writeflow.application.command.RevertPublicationCommand;

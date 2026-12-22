@@ -1,18 +1,17 @@
 package com.manning.writeflow.application.command;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import com.emedina.sharedkernel.command.Command;
+import com.emedina.architecturekernel.command.Command;
 import com.manning.writeflow.shared.error.Error;
 import com.manning.writeflow.shared.validation.ValidationError;
 import com.manning.writeflow.shared.validation.Validations;
 import io.vavr.control.Either;
-
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Command to return an Article to Draft after a failed Publication.

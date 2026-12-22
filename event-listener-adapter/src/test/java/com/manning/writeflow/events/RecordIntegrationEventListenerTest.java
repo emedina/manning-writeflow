@@ -21,8 +21,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.manning.writeflow.application.command.RecordIntegrationEventCommand;
 import com.manning.writeflow.shared.event.ArticlePublished;
 import com.manning.writeflow.shared.error.Error;
-import com.emedina.sharedkernel.command.Command;
-import com.emedina.sharedkernel.command.core.CommandBus;
+import com.emedina.architecturekernel.command.Command;
+import com.emedina.architecturekernel.command.core.CommandBus;
 
 import io.vavr.control.Either;
 

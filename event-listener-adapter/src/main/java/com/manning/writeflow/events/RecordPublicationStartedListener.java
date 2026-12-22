@@ -3,8 +3,8 @@ package com.manning.writeflow.events;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
-import com.emedina.sharedkernel.command.core.CommandBus;
+import com.emedina.architecturekernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.command.core.CommandBus;
 import com.manning.writeflow.application.command.RecordPublicationStartedCommand;
 import com.manning.writeflow.shared.event.PublicationStarted;
 

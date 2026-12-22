@@ -1,6 +1,6 @@
 package com.manning.writeflow.workflow;
 
-import com.emedina.sharedkernel.command.core.CommandBus;
+import com.emedina.architecturekernel.command.core.CommandBus;
 import com.manning.writeflow.application.command.ConfirmPublicationCommand;
 import com.manning.writeflow.application.command.DistributeArticleCommand;
 import com.manning.writeflow.application.command.RevertPublicationCommand;
@@ -20,7 +20,9 @@ import static org.assertj.core.api.BDDAssertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * Tests command dispatch and failure classification at the Temporal boundary.

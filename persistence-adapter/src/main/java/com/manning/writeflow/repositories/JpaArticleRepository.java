@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.OptimisticLockingFailureException;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.domain.entities.Article;
 import com.manning.writeflow.domain.entities.ArticleId;
 import com.manning.writeflow.domain.entities.AuthorId;

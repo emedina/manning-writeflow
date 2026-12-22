@@ -10,12 +10,12 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * @author Enrique Medina Montenegro
  */
 @SpringBootApplication(
-    proxyBeanMethods = false, scanBasePackages = { "com.manning.writeflow", "com.emedina.transactional" }
+    proxyBeanMethods = false, scanBasePackages = { "com.manning.writeflow" }
 )
 @EnableScheduling
 public class Application {
 
-    public static void main(final String[] args) {
+    static void main(final String[] args) {
         SpringApplication.run(Application.class, args);
     }
 

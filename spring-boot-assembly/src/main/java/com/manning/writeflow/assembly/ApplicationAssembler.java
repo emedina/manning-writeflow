@@ -1,8 +1,9 @@
 package com.manning.writeflow.assembly;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
-import com.emedina.sharedkernel.application.annotation.ApplicationService;
-import com.emedina.sharedkernel.domain.service.annotation.DomainService;
+import com.emedina.architecturekernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.ApplicationService;
+import com.emedina.architecturekernel.domain.service.annotation.DomainService;
+import com.emedina.transactional.config.TransactionManagerConfigWithEither;
 import com.manning.writeflow.outboxrelay.OutboxRelayScheduling;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -34,7 +35,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
         classes = { ApplicationService.class, Adapter.class, DomainService.class }
     )
 )
-@Import(OutboxRelayScheduling.class)
+@Import(value = { OutboxRelayScheduling.class, TransactionManagerConfigWithEither.class })
 class ApplicationAssembler {
 
 }

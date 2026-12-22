@@ -1,6 +1,6 @@
 package com.manning.writeflow.application;
 
-import com.emedina.sharedkernel.application.annotation.ApplicationService;
+import com.emedina.architecturekernel.application.annotation.ApplicationService;
 import com.manning.writeflow.application.command.DistributeArticleCommand;
 import com.manning.writeflow.application.ports.in.DistributeArticleUseCase;
 import com.manning.writeflow.application.ports.out.DistributionPlatformOutputPort;

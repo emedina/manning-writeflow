@@ -1,13 +1,11 @@
 package com.manning.writeflow.events;
 
-import static org.assertj.core.api.BDDAssertions.catchThrowable;
-import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verify;
-
-import java.util.UUID;
-
+import com.emedina.architecturekernel.command.Command;
+import com.emedina.architecturekernel.command.core.CommandBus;
+import com.manning.writeflow.application.command.RecordPublicationStartedCommand;
+import com.manning.writeflow.shared.error.Error;
+import com.manning.writeflow.shared.event.PublicationStarted;
+import io.vavr.control.Either;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,13 +15,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.emedina.sharedkernel.command.Command;
-import com.emedina.sharedkernel.command.core.CommandBus;
-import com.manning.writeflow.application.command.RecordPublicationStartedCommand;
-import com.manning.writeflow.shared.error.Error;
-import com.manning.writeflow.shared.event.PublicationStarted;
+import java.util.UUID;
 
-import io.vavr.control.Either;
+import static org.assertj.core.api.BDDAssertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.verify;
 
 /**
  * Unit tests for {@link RecordPublicationStartedListener}.

@@ -1,10 +1,9 @@
 package com.manning.writeflow.application;
 
-import com.emedina.sharedkernel.application.annotation.ApplicationService;
-import com.emedina.sharedkernel.transactional.Transactional;
+import com.emedina.architecturekernel.application.annotation.ApplicationService;
+import com.emedina.architecturekernel.transactional.Transactional;
 import com.manning.writeflow.application.command.RevertPublicationCommand;
 import com.manning.writeflow.application.ports.in.RevertPublicationUseCase;
-
 import com.manning.writeflow.domain.entities.ArticleId;
 import com.manning.writeflow.domain.repositories.ArticleRepository;
 import com.manning.writeflow.shared.error.Error;

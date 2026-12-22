@@ -25,8 +25,8 @@
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
 
         <spring-boot.version>4.2.1</spring-boot.version>
-        <jackson2.version>2.21.10</jackson2.version>
         <jackson3.version>3.3.1</jackson3.version>
+        <jackson-annotations.version>2.23</jackson-annotations.version>
         <guava.version>33.8.0-jre</guava.version>
         <commons-codec.version>1.23.0</commons-codec.version>
         <objenesis.version>3.6</objenesis.version>
@@ -39,8 +39,8 @@
         <temporal.version>1.42.0</temporal.version>
 
         <!-- External Architecture Kernel -->
-        <shared-kernel.version>1.0.0</shared-kernel.version>
-        <archunit-hexagonal.version>1.0.0</archunit-hexagonal.version>
+        <architecture-kernel.version>1.1.0</architecture-kernel.version>
+        <archunit-hexagonal.version>1.1.0</archunit-hexagonal.version>
 
         <!-- Test Dependencies -->
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
@@ -56,13 +56,8 @@
         <dependencies>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>${jackson2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson2.version}</version>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson-annotations.version}</version>
             </dependency>
             <dependency>
                 <groupId>tools.jackson.core</groupId>

@@ -12,7 +12,7 @@ import java.io.Serializable;
  * hexagon's boundaries: events that travel between layers are expressed with primitives and
  * shared types only.</p>
  *
- * <p>The Architecture Kernel ({@code io.github.emedina:shared-kernel-domain:1.0.0}) does not
+ * <p>The Architecture Kernel ({@code io.github.emedina:architecture-kernel-domain:1.1.0}) does not
  * ship a generic {@code DomainEvent} marker, so WriteFlow defines its own here.</p>
  *
  * @author Enrique Medina Montenegro

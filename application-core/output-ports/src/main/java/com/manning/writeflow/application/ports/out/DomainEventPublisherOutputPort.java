@@ -2,7 +2,7 @@ package com.manning.writeflow.application.ports.out;
 
 import java.util.List;
 
-import com.emedina.sharedkernel.application.annotation.OutputPort;
+import com.emedina.architecturekernel.application.annotation.OutputPort;
 import com.manning.writeflow.shared.event.DomainEvent;
 import com.manning.writeflow.shared.error.Error;
 

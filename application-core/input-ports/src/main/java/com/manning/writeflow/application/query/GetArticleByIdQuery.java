@@ -1,23 +1,21 @@
 package com.manning.writeflow.application.query;
 
-import java.util.List;
-
+import com.emedina.architecturekernel.query.Query;
 import com.manning.writeflow.shared.error.Error;
 import com.manning.writeflow.shared.validation.Validations;
-import com.emedina.sharedkernel.query.Query;
-
 import io.vavr.control.Either;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 /**
  * Query to encapsulate a request to retrieve an article by its identifier.
  *
  * <p>WriteFlow is Either-only: the raw identifier is validated as a syntactically valid UUID
- * at the boundary and exposed as a string so that the handler can parse it into the typed
- * value object.</p>
+ * at the boundary and exposed as a string so that the handler can parse it into the typed value object.</p>
  *
  * @author Enrique Medina Montenegro
  * @see Query

@@ -14,10 +14,6 @@
     <artifactId>writeflow-spring-boot-assembly</artifactId>
 
     <properties>
-        <query-either-bus-spring-boot.version>1.0.0</query-either-bus-spring-boot.version>
-        <command-either-bus-spring-boot.version>1.0.0</command-either-bus-spring-boot.version>
-        <transactional-either-spring-boot.version>1.0.0</transactional-either-spring-boot.version>
-        <archunit-hexagonal.version>1.0.0</archunit-hexagonal.version>
         <archunit.version>1.5.1</archunit.version>
 
         <!-- Skip JaCoCo coverage for this module (assembly module with architecture tests) -->
@@ -107,17 +103,17 @@
         <dependency>
             <groupId>io.github.emedina</groupId>
             <artifactId>command-either-bus-spring-boot</artifactId>
-            <version>${command-either-bus-spring-boot.version}</version>
+            <version>${architecture-kernel.version}</version>
         </dependency>
         <dependency>
             <groupId>io.github.emedina</groupId>
             <artifactId>query-either-bus-spring-boot</artifactId>
-            <version>${query-either-bus-spring-boot.version}</version>
+            <version>${architecture-kernel.version}</version>
         </dependency>
         <dependency>
             <groupId>io.github.emedina</groupId>
             <artifactId>transactional-either-spring-boot</artifactId>
-            <version>${transactional-either-spring-boot.version}</version>
+            <version>${architecture-kernel.version}</version>
         </dependency>
         <dependency>
             <groupId>io.temporal</groupId>
@@ -157,7 +153,7 @@
         <dependency>
             <groupId>io.github.emedina</groupId>
             <artifactId>archunit-hexagonal</artifactId>
-            <version>${archunit-hexagonal.version}</version>
+            <version>${architecture-kernel.version}</version>
             <scope>test</scope>
         </dependency>
         <!-- Override the hexagonal library's ArchUnit. -->

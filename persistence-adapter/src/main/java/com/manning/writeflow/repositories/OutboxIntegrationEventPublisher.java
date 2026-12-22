@@ -5,7 +5,7 @@ import java.util.UUID;
 
 import org.springframework.dao.DataAccessException;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.application.ports.out.IntegrationEventPublisherOutputPort;
 import com.manning.writeflow.shared.error.Error;
 import com.manning.writeflow.shared.event.ArticlePublished;
