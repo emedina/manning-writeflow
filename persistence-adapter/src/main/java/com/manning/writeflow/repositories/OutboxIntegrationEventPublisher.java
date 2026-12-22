@@ -1,29 +1,25 @@
 package com.manning.writeflow.repositories;
 
-import java.time.Instant;
-import java.util.UUID;
-
-import org.springframework.dao.DataAccessException;
-
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.application.ports.out.IntegrationEventPublisherOutputPort;
-import com.manning.writeflow.shared.event.ArticlePublished;
 import com.manning.writeflow.shared.error.Error;
-
+import com.manning.writeflow.shared.event.ArticlePublished;
 import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataAccessException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
+import java.time.Instant;
+import java.util.UUID;
+
 /**
- * Adapter implementing {@link IntegrationEventPublisherOutputPort} using the transactional-outbox
- * pattern.
+ * Adapter implementing {@link IntegrationEventPublisherOutputPort} using the transactional-outbox pattern.
  *
  * <p>It translates the {@link ArticlePublished} domain event into an
- * {@link ArticlePublishedIntegrationEvent}, serializes it to JSON via the injected
- * {@link ObjectMapper}, and persists it as an {@link OutboxMessage} row within the current
- * transaction. A separate relay process is responsible for actually dispatching unpublished
- * rows to external consumers.</p>
+ * {@link ArticlePublishedIntegrationEvent}, serializes it to JSON via the injected {@link ObjectMapper}, and persists
+ * it as an {@link OutboxMessage} row within the current transaction. A separate relay process is responsible for
+ * actually dispatching unpublished rows to external consumers.</p>
  *
  * @author Enrique Medina Montenegro
  */
@@ -38,12 +34,11 @@ class OutboxIntegrationEventPublisher implements IntegrationEventPublisherOutput
     private final ObjectMapper objectMapper;
 
     /**
-     * Translates the supplied domain event into an integration event and writes it to the
-     * transactional outbox.
+     * Translates the supplied domain event into an integration event and writes it to the transactional outbox.
      *
      * @param event the {@link ArticlePublished} domain event to relay
-     * @return {@link Either#right} with {@code null} on success, otherwise {@link Either#left}
-     * with a {@link Error.TechnicalError.PersistenceError}
+     * @return {@link Either#right} with {@code null} on success, otherwise {@link Either#left} with a
+     * {@link Error.TechnicalError.PersistenceError}
      */
     @Override
     public Either<Error, Void> publish(final ArticlePublished event) {
@@ -52,7 +47,8 @@ class OutboxIntegrationEventPublisher implements IntegrationEventPublisherOutput
             UUID.randomUUID().toString(),
             event.articleId(),
             event.publishedAt(),
-            now);
+            now
+        );
 
         try {
             final String payload = this.objectMapper.writeValueAsString(integrationEvent);
@@ -61,7 +57,8 @@ class OutboxIntegrationEventPublisher implements IntegrationEventPublisherOutput
                 EVENT_TYPE,
                 payload,
                 integrationEvent.createdAt(),
-                null);
+                null
+            );
             this.springOutboxRepository.save(message);
 
             return Either.right(null);

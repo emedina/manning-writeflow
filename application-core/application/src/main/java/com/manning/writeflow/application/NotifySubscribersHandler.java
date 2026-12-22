@@ -1,7 +1,7 @@
 package com.manning.writeflow.application;
 
-import com.emedina.sharedkernel.application.annotation.ApplicationService;
-import com.emedina.sharedkernel.transactional.Transactional;
+import com.emedina.architecturekernel.application.annotation.ApplicationService;
+import com.emedina.architecturekernel.transactional.Transactional;
 import com.manning.writeflow.application.command.NotifySubscribersCommand;
 import com.manning.writeflow.application.ports.in.NotifySubscribersUseCase;
 import com.manning.writeflow.application.ports.out.NotificationOutputPort;

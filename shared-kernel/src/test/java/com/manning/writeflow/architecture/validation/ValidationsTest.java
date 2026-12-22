@@ -1,9 +1,6 @@
 package com.manning.writeflow.shared.validation;
 
-import static org.assertj.core.api.BDDAssertions.then;
-
-import java.util.UUID;
-
+import io.vavr.control.Either;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -11,7 +8,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import io.vavr.control.Either;
+import java.util.UUID;
+
+import static org.assertj.core.api.BDDAssertions.then;
 
 /**
  * Unit tests for the Either-returning {@link Validations} helpers.
@@ -38,7 +37,7 @@ class ValidationsTest {
 
         @ParameterizedTest
         @NullAndEmptySource
-        @ValueSource(strings = {"   "})
+        @ValueSource(strings = { "   " })
         @DisplayName("When text is blank, then should return left with Mandatory")
         void shouldReturnLeft_whenTextBlank(final String value) {
             // when
@@ -71,7 +70,7 @@ class ValidationsTest {
 
         @ParameterizedTest
         @NullAndEmptySource
-        @ValueSource(strings = {"not-a-uuid", "123"})
+        @ValueSource(strings = { "not-a-uuid", "123" })
         @DisplayName("When value is not a UUID, then should return left with Invalid")
         void shouldReturnLeft_whenInvalidUuid(final String value) {
             // when

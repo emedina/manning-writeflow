@@ -9,11 +9,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @author Enrique Medina Montenegro
  */
 @SpringBootApplication(
-    proxyBeanMethods = false, scanBasePackages = { "com.manning.writeflow", "com.emedina.transactional" }
+    proxyBeanMethods = false, scanBasePackages = { "com.manning.writeflow" }
 )
 public class Application {
 
-    public static void main(final String[] args) {
+    static void main(final String[] args) {
         SpringApplication.run(Application.class, args);
     }
 

@@ -13,10 +13,10 @@
     <artifactId>writeflow-spring-boot-assembly</artifactId>
 
     <properties>
-        <query-either-bus-spring-boot.version>1.0.0</query-either-bus-spring-boot.version>
-        <command-either-bus-spring-boot.version>1.0.0</command-either-bus-spring-boot.version>
-        <transactional-either-spring-boot.version>1.0.0</transactional-either-spring-boot.version>
-        <archunit-hexagonal.version>1.0.0</archunit-hexagonal.version>
+        <query-either-bus-spring-boot.version>1.1.0</query-either-bus-spring-boot.version>
+        <command-either-bus-spring-boot.version>1.1.0</command-either-bus-spring-boot.version>
+        <transactional-either-spring-boot.version>1.1.0</transactional-either-spring-boot.version>
+        <archunit-hexagonal.version>1.1.0</archunit-hexagonal.version>
         <archunit.version>1.5.1</archunit.version>
 
         <!-- Skip JaCoCo coverage for this module (assembly module with architecture tests) -->

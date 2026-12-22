@@ -93,7 +93,7 @@ WriteFlow is a multi-module Maven project. Each module maps to a ring of the hex
 | **API docs** | springdoc-openapi 3.0.3 |
 | **Database** | H2 (in-memory, for the runnable example) |
 | **Testing** | JUnit 6, Mockito 5, AssertJ, ArchUnit |
-| **Architecture Kernel** | `io.github.emedina` shared-kernel, command/query buses, ArchUnit hexagonal checkers (v1.0.0) |
+| **Architecture Kernel** | `io.github.emedina` architecture-kernel, command/query buses, ArchUnit hexagonal checkers (v1.1.0) |
 
 ---
 

@@ -1,27 +1,25 @@
 package com.manning.writeflow.application.command;
 
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-
+import com.emedina.architecturekernel.command.Command;
 import com.manning.writeflow.shared.error.Error;
 import com.manning.writeflow.shared.validation.ValidationError;
 import com.manning.writeflow.shared.validation.Validations;
-import com.emedina.sharedkernel.command.Command;
-
 import io.vavr.control.Either;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Command to encapsulate a request to publish an existing draft article.
  *
  * <p>WriteFlow is Either-only: commands carry primitives only. The raw identifiers are validated as
- * syntactically valid UUIDs and the publication date as mandatory at the boundary, but the validated
- * values are stored and exposed as raw {@link String}/{@link Instant} so that no domain type leaks
- * into the input-ports layer.</p>
+ * syntactically valid UUIDs and the publication date as mandatory at the boundary, but the validated values are stored
+ * and exposed as raw {@link String}/{@link Instant} so that no domain type leaks into the input-ports layer.</p>
  *
  * @author Enrique Medina Montenegro
  * @see Command
@@ -38,13 +36,16 @@ public final class PublishArticleCommand implements Command {
     /**
      * Validates the raw request data and creates a {@link PublishArticleCommand} if everything is valid.
      *
-     * @param articleId the raw article identifier
-     * @param authorId the raw identifier of the author requesting publication
+     * @param articleId       the raw article identifier
+     * @param authorId        the raw identifier of the author requesting publication
      * @param publicationDate the requested publication date
-     * @return {@link Either#right} with the command when valid, otherwise {@link Either#left} with the accumulated errors
+     * @return {@link Either#right} with the command when valid, otherwise {@link Either#left} with the accumulated
+     * errors
      */
-    public static Either<Error, PublishArticleCommand> validateThenCreate(final String articleId, final String authorId,
-                                                                          final Instant publicationDate) {
+    public static Either<Error, PublishArticleCommand> validateThenCreate(
+        final String articleId, final String authorId,
+        final Instant publicationDate
+    ) {
         final List<ValidationError> errors = new ArrayList<>();
 
         Validations.validUuid(articleId, "articleId").peekLeft(errors::add);

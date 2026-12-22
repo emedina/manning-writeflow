@@ -1,12 +1,12 @@
 package com.manning.writeflow.shared.validation;
 
-import static org.assertj.core.api.BDDAssertions.then;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.BDDAssertions.then;
 
 /**
  * Unit tests for the {@link ValidationError} hierarchy.

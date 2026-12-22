@@ -1,6 +1,6 @@
 package com.manning.writeflow.application.ports.out;
 
-import com.emedina.sharedkernel.application.annotation.OutputPort;
+import com.emedina.architecturekernel.application.annotation.OutputPort;
 import com.manning.writeflow.shared.event.ArticlePublished;
 import com.manning.writeflow.shared.error.Error;
 

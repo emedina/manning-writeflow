@@ -13,8 +13,8 @@
     <artifactId>writeflow-event-listener-adapter</artifactId>
 
     <properties>
-        <shared-kernel-domain.version>1.0.0</shared-kernel-domain.version>
-        <shared-kernel-command-either-bus.version>1.0.0</shared-kernel-command-either-bus.version>
+        <architecture-kernel-domain.version>1.1.0</architecture-kernel-domain.version>
+        <architecture-kernel-command-either-bus.version>1.1.0</architecture-kernel-command-either-bus.version>
     </properties>
 
     <dependencyManagement>
@@ -53,13 +53,13 @@
         <!-- Architecture Kernel: CommandBus + @Adapter stereotype -->
         <dependency>
             <groupId>io.github.emedina</groupId>
-            <artifactId>shared-kernel-command-either-bus</artifactId>
-            <version>${shared-kernel-command-either-bus.version}</version>
+            <artifactId>architecture-kernel-command-either-bus</artifactId>
+            <version>${architecture-kernel-command-either-bus.version}</version>
         </dependency>
         <dependency>
             <groupId>io.github.emedina</groupId>
-            <artifactId>shared-kernel-domain</artifactId>
-            <version>${shared-kernel-domain.version}</version>
+            <artifactId>architecture-kernel-domain</artifactId>
+            <version>${architecture-kernel-domain.version}</version>
         </dependency>
 
         <!-- Spring: @TransactionalEventListener (spring-tx) + stereotype/context -->

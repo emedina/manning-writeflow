@@ -1,15 +1,14 @@
 package com.manning.writeflow.api;
 
-import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-
-import java.util.List;
-import java.util.UUID;
-
+import com.emedina.architecturekernel.command.core.CommandBus;
+import com.emedina.architecturekernel.query.core.QueryBus;
+import com.manning.writeflow.application.command.CreateArticleCommand;
+import com.manning.writeflow.application.command.PublishArticleCommand;
+import com.manning.writeflow.application.query.GetArticleByIdQuery;
+import com.manning.writeflow.shared.dto.ArticleDTO;
+import com.manning.writeflow.shared.error.Error;
+import io.vavr.control.Either;
+import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -23,16 +22,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 
-import com.manning.writeflow.application.command.CreateArticleCommand;
-import com.manning.writeflow.application.command.PublishArticleCommand;
-import com.manning.writeflow.application.query.GetArticleByIdQuery;
-import com.manning.writeflow.shared.dto.ArticleDTO;
-import com.manning.writeflow.shared.error.Error;
-import com.emedina.sharedkernel.command.core.CommandBus;
-import com.emedina.sharedkernel.query.core.QueryBus;
+import java.util.List;
+import java.util.UUID;
 
-import io.vavr.control.Either;
-import jakarta.servlet.http.HttpServletRequest;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * Unit tests for {@link ArticleController}.
@@ -80,7 +78,7 @@ class ArticleControllerTest {
             // Given
             final var articleRequest = new ApiRequest.CreateArticle(AUTHOR_ID, TITLE, CONTENT);
             given(commandBus.<Error, CreateArticleCommand>execute(any(CreateArticleCommand.class)))
-                    .willReturn(Either.right(null));
+                .willReturn(Either.right(null));
 
             // When
             final ResponseEntity<?> response = controller.create(articleRequest, mockRequest);
@@ -104,11 +102,11 @@ class ArticleControllerTest {
             final var articleRequest = new ApiRequest.CreateArticle(AUTHOR_ID, TITLE, CONTENT);
             final Error error = new Error.TechnicalError.PersistenceError("JpaArticleRepository", "save", "boom");
             given(commandBus.<Error, CreateArticleCommand>execute(any(CreateArticleCommand.class)))
-                    .willReturn(Either.left(error));
+                .willReturn(Either.left(error));
 
             final ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
             given(apiErrorHandler.mapErrorToProblemDetail(eq(error)))
-                    .willReturn(List.of(problemDetail));
+                .willReturn(List.of(problemDetail));
 
             // When
             final ResponseEntity<?> response = controller.create(articleRequest, mockRequest);
@@ -131,7 +129,7 @@ class ArticleControllerTest {
             // Given
             final var articleRequest = new ApiRequest.PublishArticle(AUTHOR_ID, PUBLICATION_DATE);
             given(commandBus.<Error, PublishArticleCommand>execute(any(PublishArticleCommand.class)))
-                    .willReturn(Either.right(null));
+                .willReturn(Either.right(null));
 
             // When
             final ResponseEntity<?> response = controller.publish(ARTICLE_ID, articleRequest, mockRequest);
@@ -149,12 +147,12 @@ class ArticleControllerTest {
             final var articleRequest = new ApiRequest.PublishArticle(AUTHOR_ID, PUBLICATION_DATE);
             final Error error = new Error.BusinessError.ArticleAlreadyPublished(ARTICLE_ID);
             given(commandBus.<Error, PublishArticleCommand>execute(any(PublishArticleCommand.class)))
-                    .willReturn(Either.left(error));
+                .willReturn(Either.left(error));
 
             final ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.CONFLICT.value());
             problemDetail.setDetail("Article with id [%s] is already published".formatted(ARTICLE_ID));
             given(apiErrorHandler.mapErrorToProblemDetail(eq(error)))
-                    .willReturn(List.of(problemDetail));
+                .willReturn(List.of(problemDetail));
 
             // When
             final ResponseEntity<?> response = controller.publish(ARTICLE_ID, articleRequest, mockRequest);
@@ -172,9 +170,9 @@ class ArticleControllerTest {
             // Given
             final var articleRequest = new ApiRequest.PublishArticle(AUTHOR_ID, "not-a-date");
             final List<ProblemDetail> problemDetails =
-                    List.of(ProblemDetail.forStatus(HttpStatus.BAD_REQUEST.value()));
+                List.of(ProblemDetail.forStatus(HttpStatus.BAD_REQUEST.value()));
             given(apiErrorHandler.mapErrorToProblemDetail(any(Error.class)))
-                    .willReturn(problemDetails);
+                .willReturn(problemDetails);
 
             // When
             final ResponseEntity<?> response = controller.publish(ARTICLE_ID, articleRequest, mockRequest);
@@ -195,7 +193,7 @@ class ArticleControllerTest {
             // Given
             final var dto = new ArticleDTO(ARTICLE_ID, "A title", AUTHOR_ID, "PUBLISHED");
             given(queryBus.<Error, ArticleDTO, GetArticleByIdQuery>query(any(GetArticleByIdQuery.class)))
-                    .willReturn(Either.right(dto));
+                .willReturn(Either.right(dto));
 
             final var expected = new ApiResponse.Article(ARTICLE_ID, "A title", AUTHOR_ID, "PUBLISHED");
 
@@ -215,12 +213,12 @@ class ArticleControllerTest {
             // Given
             final Error error = new Error.BusinessError.NotFound("JpaArticleRepository", "Article", ARTICLE_ID);
             given(queryBus.<Error, ArticleDTO, GetArticleByIdQuery>query(any(GetArticleByIdQuery.class)))
-                    .willReturn(Either.left(error));
+                .willReturn(Either.left(error));
 
             final ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.NOT_FOUND.value());
             problemDetail.setDetail("Article with id [%s] not found".formatted(ARTICLE_ID));
             given(apiErrorHandler.mapErrorToProblemDetail(eq(error)))
-                    .willReturn(List.of(problemDetail));
+                .willReturn(List.of(problemDetail));
 
             // When
             final ResponseEntity<?> response = controller.find(ARTICLE_ID, mockRequest);
@@ -237,9 +235,9 @@ class ArticleControllerTest {
         void shouldReturnBadRequest_whenArticleIdIsInvalid() {
             // Given
             final List<ProblemDetail> problemDetails =
-                    List.of(ProblemDetail.forStatus(HttpStatus.BAD_REQUEST.value()));
+                List.of(ProblemDetail.forStatus(HttpStatus.BAD_REQUEST.value()));
             given(apiErrorHandler.mapErrorToProblemDetail(any(Error.class)))
-                    .willReturn(problemDetails);
+                .willReturn(problemDetails);
 
             // When
             final ResponseEntity<?> response = controller.find("not-a-uuid", mockRequest);

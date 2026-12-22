@@ -1,29 +1,25 @@
 package com.manning.writeflow.repositories;
 
-import java.util.List;
-
-import org.springframework.dao.DataAccessException;
-
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.domain.entities.Article;
 import com.manning.writeflow.domain.entities.ArticleId;
 import com.manning.writeflow.domain.entities.AuthorId;
 import com.manning.writeflow.domain.repositories.ArticleRepository;
 import com.manning.writeflow.shared.dto.ArticleDTO;
 import com.manning.writeflow.shared.error.Error;
-
 import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataAccessException;
+
+import java.util.List;
 
 /**
- * Persistence adapter implementing the domain {@link ArticleRepository} port on top of Spring
- * Data JPA.
+ * Persistence adapter implementing the domain {@link ArticleRepository} port on top of Spring Data JPA.
  *
  * <p>This adapter is the only place that knows about JPA. It translates between the domain
- * model and the {@link JpaArticle} persistence model via {@link ArticlePersistenceMapper}, maps
- * a missing article to {@link Error.BusinessError.NotFound} (R6: {@code readById} returns a bare
- * {@link Either}, never {@code Optional}), and converts infrastructure failures into
- * {@link Error.TechnicalError.PersistenceError}.</p>
+ * model and the {@link JpaArticle} persistence model via {@link ArticlePersistenceMapper}, maps a missing article to
+ * {@link Error.BusinessError.NotFound} (R6: {@code readById} returns a bare {@link Either}, never {@code Optional}),
+ * and converts infrastructure failures into {@link Error.TechnicalError.PersistenceError}.</p>
  *
  * @author Enrique Medina Montenegro
  */
@@ -42,8 +38,7 @@ class JpaArticleRepository implements ArticleRepository {
      * {@link Error.TechnicalError.PersistenceError}.
      *
      * @param article the article to persist
-     * @return {@link Either#right} with {@code null} on success, otherwise {@link Either#left}
-     * with a persistence error
+     * @return {@link Either#right} with {@code null} on success, otherwise {@link Either#left} with a persistence error
      */
     @Override
     public Either<Error, Void> save(final Article article) {
@@ -60,8 +55,8 @@ class JpaArticleRepository implements ArticleRepository {
      * Reads the article with the supplied identifier as a domain entity.
      *
      * @param id the identifier of the article
-     * @return {@link Either#right} with the article, or {@link Either#left} with a
-     * {@link Error.BusinessError.NotFound} when no such article exists
+     * @return {@link Either#right} with the article, or {@link Either#left} with a {@link Error.BusinessError.NotFound}
+     * when no such article exists
      */
     @Override
     public Either<Error, Article> readById(final ArticleId id) {

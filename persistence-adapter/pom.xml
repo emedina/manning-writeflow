@@ -53,8 +53,8 @@
         <!-- Architecture Kernel application annotations (for @Adapter) -->
         <dependency>
             <groupId>io.github.emedina</groupId>
-            <artifactId>shared-kernel-domain</artifactId>
-            <version>${shared-kernel.version}</version>
+            <artifactId>architecture-kernel-domain</artifactId>
+            <version>${architecture-kernel.version}</version>
         </dependency>
 
         <!-- Spring Boot Data JPA -->
@@ -70,6 +70,10 @@
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson3.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
         </dependency>
 
         <!-- Vavr -->

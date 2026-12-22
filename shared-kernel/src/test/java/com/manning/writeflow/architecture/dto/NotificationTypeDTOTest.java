@@ -1,9 +1,9 @@
 package com.manning.writeflow.shared.dto;
 
-import static org.assertj.core.api.BDDAssertions.then;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.BDDAssertions.then;
 
 /**
  * Unit tests for {@link NotificationTypeDTO}.

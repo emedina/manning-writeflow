@@ -1,6 +1,6 @@
 package com.manning.writeflow.repositories;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.application.ports.out.DomainEventPublisherOutputPort;
 import com.manning.writeflow.shared.error.Error;
 import com.manning.writeflow.shared.event.DomainEvent;

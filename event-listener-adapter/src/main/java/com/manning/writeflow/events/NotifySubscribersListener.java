@@ -1,7 +1,7 @@
 package com.manning.writeflow.events;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
-import com.emedina.sharedkernel.command.core.CommandBus;
+import com.emedina.architecturekernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.command.core.CommandBus;
 import com.manning.writeflow.application.command.NotifySubscribersCommand;
 import com.manning.writeflow.shared.event.ArticlePublished;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package com.manning.writeflow.external;
 
-import com.emedina.sharedkernel.application.annotation.Adapter;
+import com.emedina.architecturekernel.application.annotation.Adapter;
 import com.manning.writeflow.application.ports.out.NotificationOutputPort;
 import com.manning.writeflow.shared.dto.NotificationTextDTO;
 import com.manning.writeflow.shared.dto.NotificationTypeDTO;
