@@ -12,6 +12,10 @@
     <name>WriteFlow - Notification Adapter</name>
     <artifactId>writeflow-notification-adapter</artifactId>
 
+    <properties>
+        <logback.version>1.6.10</logback.version>
+    </properties>
+
     <dependencies>
         <!-- WriteFlow application-core output ports (the port this adapter implements) -->
         <dependency>
@@ -78,7 +82,7 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.5.17</version>
+            <version>${logback.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
